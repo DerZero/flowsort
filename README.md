@@ -20,7 +20,7 @@ yay -S flowsort
 
 ### Debian / Ubuntu (AppImage)
 ```bash
-wget https://github.com/boss/flowsort/releases/latest/download/FlowSort-x86_64.AppImage
+wget https://github.com/DerZero/flowsort/releases/latest/download/FlowSort-x86_64.AppImage
 chmod +x FlowSort-x86_64.AppImage
 ./FlowSort-x86_64.AppImage
 ```
@@ -57,4 +57,4 @@ makepkg -si
 
 ## 📄 Лицензия
 
-MIT © 2026 Boss
+MIT © 2026 DerZero
