@@ -28,14 +28,6 @@ FlowSort — легковесный кроссплатформенный инс�
 ```bash
 yay -S flowsort
 ```
-
-### Debian / Ubuntu (AppImage)
-```bash
-wget https://github.com/DerZero/flowsort/Realeses/Linux/FlowSort-x86_64.AppImage
-chmod +x FlowSort-x86_64.AppImage
-./FlowSort-x86_64.AppImage
-```
-
 ### Windows
 Скачайте `FlowSort.exe` из раздела [Releases](https://github.com/DerZero/flowsort/Realeses).
 Скачать версию для Windows без всего репозитория можно https://github.com/DerZero/flowsort/Realeses/Windows/FlowSort.exe
