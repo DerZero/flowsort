@@ -7,6 +7,9 @@ jobs:
   build-windows:
     runs-on: windows-latest
     
+    env:
+      PYTHONIOENCODING: utf-8
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -19,16 +22,14 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install customtkinter pillow fpdf2 darkdetect pyinstaller
+          pip install customtkinter pillow darkdetect pyinstaller
 
-      - name: Generate PDF and Icon
-        run: |
-          python build/build_pdf.py
-          python assets/generate_icon.py
+      - name: Generate Icon
+        run: python assets/generate_icon.py
 
       - name: Build .exe with PyInstaller
         run: |
-          pyinstaller --onefile --windowed --name FlowSort --add-data "docs\guide.pdf;docs" --paths . src\main.py
+          pyinstaller --onefile --windowed --name FlowSort --paths . src\main.py
 
       - name: Upload .exe artifact
         uses: actions/upload-artifact@v4
