@@ -1,0 +1,73 @@
+name: Build Linux AppImage
+
+on:
+  workflow_dispatch: # Запуск вручную по кнопке
+
+jobs:
+  build-linux:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libfuse2 desktop-file-utils
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install customtkinter pillow darkdetect pyinstaller
+
+      - name: Generate Icon
+        run: python assets/generate_icon.py
+
+      - name: Build Linux ELF with PyInstaller
+        run: pyinstaller --onefile --windowed --name FlowSort --paths . src/main.py
+
+      - name: Setup AppDir structure
+        run: |
+          mkdir -p AppDir/usr/bin
+          mkdir -p AppDir/usr/share/applications
+          mkdir -p AppDir/usr/share/icons/hicolor/256x256/apps
+          
+          # Копируем бинарник
+          cp dist/FlowSort AppDir/usr/bin/
+          
+          # Копируем иконку
+          cp assets/icon.png AppDir/usr/share/icons/hicolor/256x256/apps/flowsort.png
+          
+          # Создаём .desktop файл
+          cat <<EOF > AppDir/usr/share/applications/flowsort.desktop
+          [Desktop Entry]
+          Type=Application
+          Name=FlowSort
+          Comment=Digital hygiene toolkit
+          Exec=FlowSort
+          Icon=flowsort
+          Categories=Utility;
+          EOF
+
+      - name: Download appimagetool
+        run: |
+          wget -q https://github.com/AppImage/AppImageKit/releases/download/continuous/appimagetool-x86_64.AppImage
+          chmod +x appimagetool-x86_64.AppImage
+
+      - name: Build AppImage
+        env:
+          ARCH: x86_64
+        run: |
+          ./appimagetool-x86_64.AppImage AppDir FlowSort-x86_64.AppImage
+
+      - name: Upload AppImage artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: FlowSort-Linux-AppImage
+          path: FlowSort-x86_64.AppImage
