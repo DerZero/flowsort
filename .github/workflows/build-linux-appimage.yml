@@ -1,7 +1,7 @@
 name: Build Linux AppImage
 
 on:
-  workflow_dispatch: # Запуск вручную по кнопке
+  workflow_dispatch:
 
 jobs:
   build-linux:
@@ -38,22 +38,29 @@ jobs:
           mkdir -p AppDir/usr/share/applications
           mkdir -p AppDir/usr/share/icons/hicolor/256x256/apps
           
-          # Копируем бинарник
+          # Копируем бинарник и делаем исполняемым
           cp dist/FlowSort AppDir/usr/bin/
+          chmod +x AppDir/usr/bin/FlowSort
           
-          # Копируем иконку
+          # Копируем иконку в стандартное место
           cp assets/icon.png AppDir/usr/share/icons/hicolor/256x256/apps/flowsort.png
           
-          # Создаём .desktop файл
-          cat <<EOF > AppDir/usr/share/applications/flowsort.desktop
+          # ВАЖНО: копируем .desktop и иконку В КОРЕНЬ AppDir (требование appimagetool)
+          cp assets/icon.png AppDir/flowsort.png
+          
+          cat <<EOF > AppDir/flowsort.desktop
           [Desktop Entry]
           Type=Application
           Name=FlowSort
           Comment=Digital hygiene toolkit
-          Exec=FlowSort
+          Exec=usr/bin/FlowSort
           Icon=flowsort
           Categories=Utility;
+          Terminal=false
           EOF
+          
+          # Копируем .desktop также в usr/share/applications для полноты
+          cp AppDir/flowsort.desktop AppDir/usr/share/applications/flowsort.desktop
 
       - name: Download appimagetool
         run: |
