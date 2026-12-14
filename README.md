@@ -26,11 +26,11 @@ chmod +x FlowSort-x86_64.AppImage
 ```
 
 ### Windows
-Скачайте `FlowSort.exe` из раздела [Releases](https://github.com/boss/flowsort/releases).
-
+Скачайте `FlowSort.exe` из раздела [Releases](https://github.com/DerZero/flowsort/Realeses).
+Скачать версию для Windows без всего репозитория можно https://github.com/DerZero/flowsort/blob/main/Realeses/Windows/FlowSort.exe
 ### Из исходников
 ```bash
-git clone https://github.com/boss/flowsort.git
+git clone https://github.com/DerZero/flowsort.git
 cd flowsort
 pip install -r requirements.txt
 python -m src.main
