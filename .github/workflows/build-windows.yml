@@ -1,10 +1,7 @@
 name: Build Windows .exe
 
 on:
-  push:
-    tags:
-      - 'v*' # Запускается автоматически при создании тега версии (например, v1.0.0)
-  workflow_dispatch: # Позволяет запускать вручную через кнопку на GitHub
+  workflow_dispatch: # Запуск вручную по кнопке
 
 jobs:
   build-windows:
@@ -22,20 +19,19 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt
+          pip install customtkinter pillow fpdf2 darkdetect pyinstaller
 
-      - name: Generate PDF Guide
-        run: python build/build_pdf.py
-
-      - name: Generate Icon (if missing)
-        run: python assets/generate_icon.py
-        continue-on-error: true
+      - name: Generate PDF and Icon
+        run: |
+          python build/build_pdf.py
+          python assets/generate_icon.py
 
       - name: Build .exe with PyInstaller
-        run: python build/build_windows.py
+        run: |
+          pyinstaller --onefile --windowed --name FlowSort --add-data "docs\guide.pdf;docs" --paths . src\main.py
 
       - name: Upload .exe artifact
         uses: actions/upload-artifact@v4
         with:
-          name: FlowSort-Windows-Installer
-          path: dist/windows/FlowSort.exe
+          name: FlowSort-Windows
+          path: dist/FlowSort.exe
