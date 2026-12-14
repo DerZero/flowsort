@@ -1,0 +1,12 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=FlowSort
+Comment=Цифровая гигиена: порядок в файлах за один клик
+Comment[en]=Digital hygiene: organize files in one click
+Exec=flowsort
+Icon=flowsort
+Terminal=false
+Categories=Utility;FileTools;
+Keywords=files;organize;duplicates;cleanup;
+StartupNotify=true

@@ -1,0 +1,49 @@
+# Maintainer: Boss <boss@example.com>
+pkgname=flowsort
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="Цифровая гигиена: сортировка файлов, поиск дубликатов, фокус-режим"
+arch=('any')
+url="https://github.com/boss/flowsort"
+license=('MIT')
+depends=(
+    'python'
+    'python-customtkinter'
+    'python-pillow'
+    'python-fpdf2'
+    'python-darkdetect'
+    'tk'
+)
+makedepends=(
+    'python-build'
+    'python-installer'
+    'python-setuptools'
+    'python-wheel'
+)
+source=(
+    "$pkgname-$pkgver.tar.gz::https://github.com/boss/$pkgname/archive/v$pkgver.tar.gz"
+    "flowsort.desktop"
+)
+sha256sums=('SKIP'
+            'SKIP')
+
+build() {
+    cd "$pkgname-$pkgver"
+    python -m build --wheel --no-isolation
+}
+
+package() {
+    cd "$pkgname-$pkgver"
+    python -m installer --destdir="$pkgdir" dist/*.whl
+
+    # Генерируем PDF-инструкацию
+    python build/build_pdf.py
+    install -Dm644 docs/guide.pdf "$pkgdir/usr/share/flowsort/guide.pdf"
+
+    # Desktop-файл и иконка
+    install -Dm644 "$srcdir/flowsort.desktop" "$pkgdir/usr/share/applications/flowsort.desktop"
+    install -Dm644 assets/icon.png "$pkgdir/usr/share/icons/hicolor/256x256/apps/flowsort.png"
+
+    # Лицензия
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}
