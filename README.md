@@ -23,10 +23,6 @@ FlowSort — легковесный кроссплатформенный инс�
 - **📖 Встроенная инструкция** — PDF-гайд по цифровой гигиене
 
 ## 🚀 Установка
-
-### Arch Linux (из AUR)
-```bash
-yay -S flowsort
 ```
 ### Windows
 Скачайте `FlowSort.exe` из раздела [Releases](https://github.com/DerZero/flowsort/Realeses).
