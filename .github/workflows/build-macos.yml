@@ -1,0 +1,43 @@
+name: Build macOS App
+
+on:
+  workflow_dispatch: # Запуск вручную по кнопке
+
+jobs:
+  build-macos:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install customtkinter pillow darkdetect pyinstaller
+
+      - name: Generate Icon (ICNS)
+        run: |
+          python assets/generate_icon.py
+          # Конвертируем PNG в родной формат иконок Apple
+          sips -s format icns assets/icon.png --out assets/icon.icns
+
+      - name: Build macOS .app with PyInstaller
+        run: |
+          pyinstaller --windowed --icon=assets/icon.icns --name FlowSort src/main.py
+
+      - name: Create DMG installer
+        run: |
+          # Создаем установочный образ .dmg
+          hdiutil create -volname "FlowSort" -srcfolder dist/FlowSort.app -ov -format UDZO FlowSort.dmg
+
+      - name: Upload DMG artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: FlowSort-macOS
+          path: FlowSort.dmg
